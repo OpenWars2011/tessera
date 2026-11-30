@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tessera ist die Dachgesellschaft hinter Aktienkompass, Apexo und dem IPTV Player.">
+<meta name="description" content="Tessera ist die Dachgesellschaft hinter Aktienkompass, WerkSuite und dem IPTV Player.">
 <title>Tessera Holding</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,10 +17,10 @@
   --muted: #5b6070;
   --line: #dfe2e8;
   --kompass: #0f8a6c;
-  --apexo: #3b3fd8;
+  --werk: #3b3fd8;
   --iptv: #e0552f;
   --kompass-soft: #e3f3ee;
-  --apexo-soft: #e7e8fb;
+  --werk-soft: #e7e8fb;
   --iptv-soft: #fbe9e3;
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
@@ -29,15 +29,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e1015; --surface: #161922; --ink: #eef0f5; --muted: #9aa0b2; --line: #272b37;
-    --kompass: #3fc79f; --apexo: #8c8ff7; --iptv: #ff8a63;
-    --kompass-soft: #12271f; --apexo-soft: #1b1c3a; --iptv-soft: #2e1a14;
+    --kompass: #3fc79f; --werk: #8c8ff7; --iptv: #ff8a63;
+    --kompass-soft: #12271f; --werk-soft: #1b1c3a; --iptv-soft: #2e1a14;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0e1015; --surface: #161922; --ink: #eef0f5; --muted: #9aa0b2; --line: #272b37;
-  --kompass: #3fc79f; --apexo: #8c8ff7; --iptv: #ff8a63;
-  --kompass-soft: #12271f; --apexo-soft: #1b1c3a; --iptv-soft: #2e1a14;
+  --kompass: #3fc79f; --werk: #8c8ff7; --iptv: #ff8a63;
+  --kompass-soft: #12271f; --werk-soft: #1b1c3a; --iptv-soft: #2e1a14;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -46,7 +46,7 @@ img { max-width: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--apexo); outline-offset: 3px; border-radius: 4px; }
+a:focus-visible { outline: 2px solid var(--werk); outline-offset: 3px; border-radius: 4px; }
 
 /* Kopf */
 header { padding-block: 28px; }
@@ -55,7 +55,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .mark { display: grid; grid-template-columns: repeat(2, 12px); gap: 3px; }
 .mark i { width: 12px; height: 12px; border-radius: 3px; display: block; }
 .mark i:nth-child(1) { background: var(--kompass); }
-.mark i:nth-child(2) { background: var(--apexo); }
+.mark i:nth-child(2) { background: var(--werk); }
 .mark i:nth-child(3) { background: var(--iptv); }
 .mark i:nth-child(4) { background: transparent; border: 1.5px dashed var(--muted); }
 .brand b { font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
@@ -67,7 +67,7 @@ nav a:hover { color: var(--ink); }
 .hero { padding-block: 48px 64px; }
 .hero h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 7.5vw, 88px); line-height: 0.98; letter-spacing: -0.035em; margin: 0; max-width: 14ch; text-wrap: balance; }
 .hero h1 span { white-space: nowrap; }
-.hero h1 .k { color: var(--kompass); } .hero h1 .a { color: var(--apexo); } .hero h1 .i { color: var(--iptv); }
+.hero h1 .k { color: var(--kompass); } .hero h1 .a { color: var(--werk); } .hero h1 .i { color: var(--iptv); }
 .hero p { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 58ch; margin: 28px 0 0; }
 
 /* Mosaik */
@@ -76,7 +76,7 @@ nav a:hover { color: var(--ink); }
 .tile { --c: var(--ink); --soft: var(--surface); background: var(--soft); border-radius: 22px; padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 18px; text-decoration: none; min-width: 0; transition: transform .25s ease; }
 .tile:hover { transform: translateY(-4px); }
 .tile.kompass { --c: var(--kompass); --soft: var(--kompass-soft); }
-.tile.apexo { --c: var(--apexo); --soft: var(--apexo-soft); }
+.tile.werk { --c: var(--werk); --soft: var(--werk-soft); }
 .tile.iptv { --c: var(--iptv); --soft: var(--iptv-soft); }
 .tile .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .glyph { width: 44px; height: 44px; border-radius: 12px; background: var(--c); display: grid; place-items: center; }
@@ -99,7 +99,7 @@ nav a:hover { color: var(--ink); }
 .project:first-of-type { margin-top: 64px; }
 .project .side { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .project .side .glyph { width: 52px; height: 52px; }
-.project.kompass { --c: var(--kompass); } .project.apexo { --c: var(--apexo); } .project.iptv { --c: var(--iptv); }
+.project.kompass { --c: var(--kompass); } .project.werk { --c: var(--werk); } .project.iptv { --c: var(--iptv); }
 .project h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -0.03em; line-height: 1; margin: 0 0 14px; }
 .project .lead { font-size: 19px; max-width: 58ch; margin: 0 0 32px; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 32px; }
@@ -139,7 +139,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <a href="#projekte">Projekte</a>
       <a href="#brief">Über uns</a>
       <a href="#aktienkompass">Aktienkompass</a>
-      <a href="#apexo">Apexo</a>
+      <a href="#werksuite">WerkSuite</a>
       <a href="#iptv">IPTV Player</a>
     </nav>
   </div>
@@ -148,8 +148,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Ein Dach für <span class="k">Aktien</span>, <span class="a">Banking</span> und <span class="i">Fernsehen</span>.</h1>
-      <p>Tessera ist die Dachgesellschaft hinter Aktienkompass, Apexo und dem IPTV Player. Jedes Projekt hat sein eigenes Team, seine eigene Marke und seinen eigenen Weg. Tessera gibt ihnen Werkzeuge, Infrastruktur und Zeit.</p>
+      <h1>Ein Dach für <span class="k">Aktien</span>, <span class="a">Werkzeuge</span> und <span class="i">Fernsehen</span>.</h1>
+      <p>Tessera ist die Dachgesellschaft hinter Aktienkompass, WerkSuite und dem IPTV Player. Jedes Projekt hat sein eigenes Team, seine eigene Marke und seinen eigenen Weg. Tessera gibt ihnen Werkzeuge, Infrastruktur und Zeit.</p>
     </div>
   </section>
 
@@ -163,17 +163,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
             <span class="pill">Web-App</span>
           </div>
           <h3>Aktienkompass</h3>
-          <p>Aktien weltweit finden, bewerten und beobachten. Mit Screener, Scores und fairem Wert.</p>
+          <p>Aktien, ETFs und Kryptos finden, bewerten und im eigenen Depot verfolgen. Mit KI-Coach und Musterdepot.</p>
           <div class="stat"><strong>42'000+</strong><span>Aktien aus 41 Ländern</span></div>
         </a>
-        <a class="tile apexo" href="#apexo">
+        <a class="tile werk" href="#werksuite">
           <div class="top">
-            <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16"/><path d="M7.5 14h9"/></svg></span>
-            <span class="pill">Prototyp</span>
+            <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/><path d="M3 13h18"/></svg></span>
+            <span class="pill">Browser</span>
           </div>
-          <h3>Apexo</h3>
-          <p>Eine Schweizer Digitalbank von Grund auf: Konten, Karten, Zahlungen, Depot und Kredite.</p>
-          <div class="stat"><strong>3</strong><span>Kartenpläne: Core, Pulse, Apex</span></div>
+          <h3>WerkSuite</h3>
+          <p>Kreativ- und Büro-Programme, die direkt im Browser laufen. Ohne Konto, die Dateien bleiben auf dem Gerät.</p>
+          <div class="stat"><strong>16</strong><span>Programme, Grundfunktionen gratis</span></div>
         </a>
         <a class="tile iptv" href="#iptv">
           <div class="top">
@@ -191,7 +191,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section class="wrap letter" id="brief">
     <h2>Warum es Tessera gibt</h2>
     <div class="body">
-      <p>Ein Mosaik besteht aus vielen kleinen Steinen. Jeder hat seine eigene Farbe, erst zusammen ergeben sie ein Bild. So arbeiten wir: Aktienkompass, Apexo und der IPTV Player sind eigenständige Produkte mit eigenen Nutzern und eigenen Zielen.</p>
+      <p>Ein Mosaik besteht aus vielen kleinen Steinen. Jeder hat seine eigene Farbe, erst zusammen ergeben sie ein Bild. So arbeiten wir: Aktienkompass, WerkSuite und der IPTV Player sind eigenständige Produkte mit eigenen Nutzern und eigenen Zielen.</p>
       <p>Was sie verbindet, ist die Art, wie sie gebaut werden. Wir entwickeln selbst, von der Datenbank bis zur Oberfläche. Wir erklären Dinge in klarer Sprache. Und wir bauen lieber etwas Echtes, das man ausprobieren kann, als eine Folie, die nur davon erzählt.</p>
       <p>Das vierte Feld in unserem Logo ist absichtlich leer. Es ist für das nächste Projekt.</p>
     </div>
@@ -201,52 +201,56 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <article class="project kompass" id="aktienkompass">
       <div class="side">
         <span class="glyph" style="--c: var(--kompass)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg></span>
-        <span class="pill" style="--c: var(--kompass)">Free &amp; Pro</span>
+        <span class="pill" style="--c: var(--kompass)">Free · Pro · Premium</span>
       </div>
       <div>
         <h2>Aktienkompass</h2>
-        <p class="lead">Die Aktienplattform für Privatanleger. Suchen, filtern, vergleichen und mit bewährten Strategien bewerten, ohne Tabellen selbst zu pflegen.</p>
+        <p class="lead">Die Börsen-App für Privatanleger. Aktien, ETFs und Kryptos finden, mit bewährten Strategien bewerten, das eigene Depot verstehen und spielerisch dazulernen.</p>
         <dl class="facts">
           <div><dt>Aktien</dt><dd>42'000+</dd></div>
-          <div><dt>Länder</dt><dd>41</dd></div>
-          <div><dt>Free</dt><dd>10 / Tag</dd></div>
-          <div><dt>Pro</dt><dd>4,99 € / Mt.</dd></div>
+          <div><dt>ETFs &amp; Krypto</dt><dd>1'150</dd></div>
+          <div><dt>Sprachen</dt><dd>5</dd></div>
+          <div><dt>Ab</dt><dd>0 €</dd></div>
         </dl>
         <ul class="features">
-          <li><b>Screener</b> mit Filtern für Land, Sektor, Börse, KGV, KBV, Dividende und 200-Tage-Linie</li>
-          <li><b>Scores</b> nach Levermann, Dividenden- und High-Growth-Strategie mit allen Kriterien</li>
-          <li><b>Fairer Wert</b> nach Graham, DCF, KGV-Methode und Analystenzielen</li>
-          <li><b>Analysten und Aktionäre</b>: Kaufen, Halten, Verkaufen in Prozent, Insider und grösste Fonds</li>
-          <li><b>Topscorer</b> je Strategie aus den 800 grössten Aktien</li>
-          <li><b>Watchlist</b> und Vergleich von bis zu vier Aktien</li>
+          <li><b>Screener und Scores</b> nach Levermann, Piotroski, Magic Formula und Dividenden-Aristokraten</li>
+          <li><b>Aktienseite</b> mit fairem Wert, Burggraben-Check, Bilanz-Ampel und Analysten</li>
+          <li><b>Mein Depot</b> mit Import, Depot-Check, Dividenden-Planer und Steuer-Helfer</li>
+          <li><b>Musterdepot</b> mit 10'000 € Spielgeld, Wochen-Challenge und Zeitreise ab 2015</li>
+          <li><b>KI-Coach und KI-Zusammenfassung</b>: jede Aktie in fünf Sätzen erklärt</li>
+          <li><b>Superinvestoren</b>: Depots von 27 bekannten Investoren und Milliardären</li>
+          <li><b>Kursalarme</b> per E-Mail, Push und Telegram, dazu ein Abendbericht</li>
+          <li><b>Akademie</b> mit Zertifikat und eigenen Klassen für Schulen</li>
         </ul>
-        <p class="tech">Inkl. OTC Markets (USA) · Liste wird täglich aktualisiert · Python</p>
+        <p class="tech">Free · Pro 4,99 € · Premium 9,99 € pro Monat · Als App installierbar · Python</p>
       </div>
     </article>
 
-    <article class="project apexo" id="apexo">
+    <article class="project werk" id="werksuite">
       <div class="side">
-        <span class="glyph" style="--c: var(--apexo)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16"/><path d="M7.5 14h9"/></svg></span>
-        <span class="pill" style="--c: var(--apexo)">Core Banking</span>
+        <span class="glyph" style="--c: var(--werk)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/><path d="M3 13h18"/></svg></span>
+        <span class="pill" style="--c: var(--werk)">Gratis · Pro</span>
       </div>
       <div>
-        <h2>Apexo</h2>
-        <p class="lead">Eine vollständige Digitalbank für die Schweiz, gebaut auf Apache Fineract. Vom Privatkonto über die Karte bis zur Hypothek läuft alles in einem System.</p>
+        <h2>WerkSuite</h2>
+        <p class="lead">16 Kreativ- und Büro-Programme, gratis im Browser. Mit den Menüs und Tastenkürzeln, die man schon kennt. Kein Konto und keine Cloud: Die Dateien bleiben auf dem eigenen Gerät.</p>
         <dl class="facts">
-          <div><dt>Basis</dt><dd>Fineract 1.15</dd></div>
-          <div><dt>Pläne</dt><dd>Core · Pulse · Apex</dd></div>
-          <div><dt>Sparzins</dt><dd>bis 2.50 %</dd></div>
-          <div><dt>Säule 3a</dt><dd>CHF 7'258</dd></div>
+          <div><dt>Programme</dt><dd>16</dd></div>
+          <div><dt>Gratis</dt><dd>CHF 0.–</dd></div>
+          <div><dt>Pro</dt><dd>CHF 2.– / Mt.</dd></div>
+          <div><dt>Offline</dt><dd>Ja</dd></div>
         </dl>
         <ul class="features">
-          <li><b>Konten</b>: Privat, Sparen, Invest, Vorsorge 3a, Reisekonto und Kinderkonto</li>
-          <li><b>Zahlungen</b> mit eigenen Schweizer IBANs, SIC/euroSIC nach ISO 20022 und QR-Rechnung</li>
-          <li><b>Karten</b> mit Autorisierung nach ISO 8583, Reservierung, Clearing und Cashback</li>
-          <li><b>Depot</b> mit Market- und Limit-Orders inklusive Umsatzabgabe</li>
-          <li><b>Kredite</b>: Hypotheken, Lombard und Firmenkredite, Vier-Augen-Prinzip ab CHF 1 Mio.</li>
-          <li><b>Login mit Passkey</b> über Face ID, Fingerabdruck oder Windows Hello</li>
+          <li><b>PixelWerk und FotoWerk</b>: Bildbearbeitung mit Ebenen und Foto-Entwicklung</li>
+          <li><b>VektorWerk und LayoutWerk</b>: Logos, Vektorgrafik und mehrseitige Dokumente</li>
+          <li><b>VideoWerk, MotionWerk und TrickWerk</b>: Videoschnitt, Motion Graphics und 2D-Animation</li>
+          <li><b>TextWerk, TabellenWerk und FolienWerk</b>: öffnen und speichern DOCX, XLSX und PPTX</li>
+          <li><b>PDFWerk</b>: PDFs bearbeiten, unterschreiben, schwärzen und per OCR lesen</li>
+          <li><b>KlangWerk</b>: Audio aufnehmen, schneiden und als MP3 exportieren</li>
+          <li><b>ProtoWerk und CADWerk</b>: UI-Prototypen und technisches Zeichnen mit DXF</li>
+          <li><b>MaterialWerk und TexturWerk</b>: 3D-Materialien bauen und auf Modelle malen</li>
         </ul>
-        <p class="tech">Dazu Firmenkonten, Pay Later, Punkteprogramm und KI-Support · Java, PostgreSQL, Node.js</p>
+        <p class="tech">Läuft in Chrome und Edge auf Windows, macOS, Linux und ChromeOS · Als App installierbar</p>
       </div>
     </article>
 
@@ -281,7 +285,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <footer>
   <div class="wrap">
     <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b style="font-size:17px">Tessera</b></span>
-    <span>Aktienkompass · Apexo · IPTV Player &nbsp;·&nbsp; © 2026 Tessera</span>
+    <span>Aktienkompass · WerkSuite · IPTV Player &nbsp;·&nbsp; © 2026 Tessera</span>
   </div>
 </footer>
 </body>
