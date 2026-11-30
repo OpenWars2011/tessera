@@ -112,6 +112,13 @@ nav a:hover { color: var(--ink); }
 .features b { font-weight: 600; }
 .tech { margin-top: 28px; font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
 
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 99px; font-weight: 600; font-size: 15px; text-decoration: none; background: var(--c); color: var(--bg); }
+.cta.ghost { background: transparent; color: var(--c); border: 1.5px solid var(--c); padding: 8.5px 16.5px; }
+.cta:hover { filter: brightness(1.08); }
+.cta.soon { background: transparent; color: var(--muted); border: 1.5px dashed var(--line); cursor: default; }
+.cta small { font-family: var(--f-mono); font-weight: 400; font-size: 12px; opacity: .8; }
+
 /* Fuss */
 footer { border-top: 1px solid var(--line); margin-top: 32px; padding-block: 36px 48px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
@@ -223,6 +230,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <li><b>Akademie</b> mit Zertifikat und eigenen Klassen für Schulen</li>
         </ul>
         <p class="tech">Free · Pro 4,99 € · Premium 9,99 € pro Monat · Als App installierbar · Python</p>
+        <div class="links">
+          <a class="cta" href="https://www.aktienkompass.app/" target="_blank" rel="noopener">Aktienkompass öffnen ↗ <small>aktienkompass.app</small></a>
+        </div>
       </div>
     </article>
 
@@ -251,6 +261,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <li><b>MaterialWerk und TexturWerk</b>: 3D-Materialien bauen und auf Modelle malen</li>
         </ul>
         <p class="tech">Läuft in Chrome und Edge auf Windows, macOS, Linux und ChromeOS · Als App installierbar</p>
+        <div class="links">
+          <span class="cta soon">Bald online</span>
+        </div>
       </div>
     </article>
 
@@ -277,6 +290,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <li><b>Vom Handy</b> im eigenen WLAN, geschützt mit Login</li>
         </ul>
         <p class="tech">Windows 10 und 11 · Installer ohne Administratorrechte · Node.js</p>
+        <div class="links">
+          <a class="cta" href="https://openwars2011.github.io/iptv-player/" target="_blank" rel="noopener">Zur Website ↗</a>
+          <a class="cta ghost" href="https://github.com/OpenWars2011/iptv-player/releases/latest" target="_blank" rel="noopener">Download für Windows ↗</a>
+        </div>
       </div>
     </article>
   </div>
