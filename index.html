@@ -133,6 +133,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 @media (max-width: 480px) { nav { gap: 16px; } .hero h1 span { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
 </style>
+<script src="/tessera/id/config.js"></script>
+<script src="/tessera/id/tessera-id.js" defer></script>
 </head>
 <body>
 
@@ -148,7 +150,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <a href="#aktienkompass">Aktienkompass</a>
       <a href="#werksuite">WerkSuite</a>
       <a href="#iptv">IPTV Player</a>
+      <a href="apps.html">Alle Apps</a>
     </nav>
+    <div data-tessera-id></div>
   </div>
 </header>
 

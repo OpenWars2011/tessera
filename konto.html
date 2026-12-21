@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mein Konto – Tessera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efec);--mut:light-dark(#5c5652,#b3aaa4);--line:light-dark(#e6e1dd,#2e2622);--card:light-dark(#f6f3f1,#1c1512);--acc:#ff4a1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:inherit}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+header{background:var(--acc);color:#fff;padding:20px max(5vw,16px) 36px}
+.wrap{max-width:900px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.top a{font-weight:600;text-decoration:none}
+h1{font-size:clamp(40px,7vw,72px)}
+header p{margin:8px 0 0;font-size:18px;max-width:34em}
+main{padding:32px max(5vw,16px) 56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+section{background:var(--card);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start}
+h2{font-size:28px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+button{font:600 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer;justify-self:start}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{margin:0;font-weight:600;min-height:1.5em}.msg.bad{color:#c2321a}.msg.ok{color:#0f8a6c}
+.mut{color:var(--mut);margin:0}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+li span{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+</style>
+<script src="/tessera/id/config.js"></script>
+<script src="/tessera/id/tessera-id.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><a href="./">← Tessera</a><div data-tessera-id></div></div>
+    <h1>Mein Tessera-Konto</h1>
+    <p id="lead">Eine Tessera ID für alle Apps: einmal anmelden, überall angemeldet.</p>
+  </div>
+</header>
+<main><div class="wrap">
+  <section id="off" hidden><h2>Noch nicht eingerichtet</h2><p class="mut">Die Tessera ID ist noch nicht mit ihrer Datenbank verbunden. Sobald sie läuft, kannst du hier dein Konto verwalten.</p></section>
+  <section id="out" hidden><h2>Nicht angemeldet</h2><p class="mut">Melde dich an oder erstelle eine Tessera ID. Sie gilt für WerkSuite, Zugzwang, die IPTV-Website und alle weiteren Tessera-Apps.</p><button type="button" id="login">Anmelden oder registrieren</button></section>
+  <div class="grid" id="in" hidden>
+    <section>
+      <h2>Profil</h2>
+      <p class="mut">E-Mail: <b id="mail"></b></p>
+      <label>Name<input id="name" maxlength="40" autocomplete="nickname"></label>
+      <button type="button" id="saveName">Name speichern</button>
+      <p class="msg" id="m1" role="status"></p>
+    </section>
+    <section>
+      <h2>Passwort</h2>
+      <label>Neues Passwort<input id="pw" type="password" minlength="8" autocomplete="new-password" placeholder="mindestens 8 Zeichen"></label>
+      <button type="button" id="savePw">Passwort ändern</button>
+      <p class="msg" id="m2" role="status"></p>
+    </section>
+    <section>
+      <h2>Deine Apps</h2>
+      <ul id="apps"></ul>
+    </section>
+    <section>
+      <h2>Abmelden</h2>
+      <p class="mut">Du wirst auf allen Tessera-Apps in diesem Browser abgemeldet.</p>
+      <button type="button" class="g" id="logout">Überall abmelden</button>
+      <p class="mut" id="since"></p>
+    </section>
+  </div>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const APPS=[['WerkSuite','/werksuite/','16 Kreativ- und Büroprogramme'],['Zugzwang','/zugzwang/','Schach online'],['IPTV Player','/iptv-player/','Website und Download'],['Alle Tessera-Apps','/tessera/apps.html','Übersicht'],['Aktienkompass','https://www.aktienkompass.app/','Tessera ID folgt bald']];
+$('apps').innerHTML=APPS.map(([n,u,d])=>`<li><a href="${u}">${n}</a><span>${d}</span></li>`).join('');
+const msg=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'bad')};
+function show(u){
+  const T=window.TesseraID;
+  $('off').hidden=T.enabled; $('out').hidden=!T.enabled||!!u; $('in').hidden=!u;
+  if(!u)return;
+  $('mail').textContent=u.email||'';
+  if(document.activeElement!==$('name'))$('name').value=(u.user_metadata&&u.user_metadata.name)||'';
+  $('since').textContent=u.created_at?'Tessera ID seit '+new Date(u.created_at).toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'}):'';
+}
+function start(){
+  const T=window.TesseraID; if(!T)return;
+  T.onChange(show); T.ready.then(()=>show(T.user()));
+  $('login').onclick=()=>T.open('login');
+  $('logout').onclick=()=>T.signOut();
+  $('saveName').onclick=async()=>{const n=$('name').value.trim();if(!n)return msg($('m1'),'Bitte gib einen Namen ein.');
+    try{const c=await T.client();const{error}=await c.auth.updateUser({data:{name:n}});if(error)throw error;msg($('m1'),'Name gespeichert.',1)}catch(e){msg($('m1'),'Das hat nicht geklappt: '+e.message)}};
+  $('savePw').onclick=async()=>{const p=$('pw').value;if(p.length<8)return msg($('m2'),'Das Passwort braucht mindestens 8 Zeichen.');
+    try{const c=await T.client();const{error}=await c.auth.updateUser({password:p});if(error)throw error;$('pw').value='';msg($('m2'),'Neues Passwort gespeichert.',1)}catch(e){msg($('m2'),'Das hat nicht geklappt: '+e.message)}};
+}
+if(window.TesseraID)start();else addEventListener('DOMContentLoaded',start);
+}
+</script>
+</body>
+</html>

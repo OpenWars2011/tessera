@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alle Apps – Tessera</title>
+<meta name="claude:search" content="Startseite von Tessera, der Dachgesellschaft hinter mehreren Apps: Börsen-App, Büro-Suite, IPTV-Player, Schach, ein Chemie-Rätselspiel, KI-Werkzeuge und eine Traceroute-Weltkarte. Jede App ist eine farbige Kachel in einem Mosaik, mit Kurzbeschreibung und Link zum Öffnen. Filter nach Bereich und Suche. Wie ein App-Launcher oder Firmenportfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efec);--mut:light-dark(#5c5652,#b3aaa4);--line:light-dark(#e6e1dd,#2e2622);--card:light-dark(#f6f3f1,#1c1512);--acc:#ff4a1c;
+--live:#ff4a1c;--game:#1f6fd1;--tool:#0f8a6c;--proto:#7a4fc9;--local:#5c5652}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+header.band{background:var(--acc);color:#fff;padding-bottom:0;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
+h1{font-size:clamp(44px,8vw,96px);letter-spacing:-.01em}
+.hero p{font-size:18px;max-width:30em;margin:14px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin:26px 0 30px}
+.stats div{display:grid}
+.stats b{font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+.stats span{font-size:14px;opacity:.9}
+.back{margin:0 0 10px;font-weight:600}.back a{text-decoration:none}
+.idslot{margin:-10px 0 26px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-self:stretch;align-content:end}
+.mosaic a{aspect-ratio:1;display:grid;place-items:center;border-radius:6px 6px 0 0;background:rgba(255,255,255,.14);transition:transform .15s}
+.mosaic a:nth-child(odd){background:rgba(0,0,0,.14)}
+.mosaic a:hover,.mosaic a:focus-visible{transform:translateY(-6px);background:#fff;color:var(--acc)}
+.mosaic svg{width:46%;height:46%}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
+.chips button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:0 1 260px;width:100%}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section h2{font-size:clamp(32px,4vw,44px);display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+section h2 small{font:500 16px "Instrument Sans",sans-serif;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.app{background:var(--card);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:48px;height:48px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.app h3{font-size:28px}
+.app .k{font-size:13px;color:var(--mut)}
+.app p{margin:0;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{font-size:13px;padding:2px 10px;border-radius:12px;border:1px solid var(--line);color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.links a,.links button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:8px;text-decoration:none;background:var(--c);color:#fff;border:0;cursor:pointer}
+.links a.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.links code{font-size:13px;color:var(--mut);align-self:center;overflow-wrap:anywhere}
+.empty{color:var(--mut);padding:24px 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.mosaic{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.mosaic a{transition:none}}
+</style>
+<script src="/tessera/id/config.js"></script>
+<script src="/tessera/id/tessera-id.js" defer></script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="back"><a href="./">← Tessera</a></p>
+      <h1>Alle Apps</h1>
+      <p>Die Dachgesellschaft hinter Aktienkompass, WerkSuite, IPTV Player und weiteren Apps. Jedes Projekt ist ein Stein im Mosaik: live geschaltete Produkte, Spiele und Werkzeuge.</p>
+      <div class="stats" id="stats"></div>
+      <div class="idslot" data-tessera-id></div>
+    </div>
+    <nav class="mosaic" id="mosaic" aria-label="Alle Apps von Tessera"></nav>
+  </div>
+</header>
+
+<div class="bar band">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <input id="q" type="search" placeholder="App suchen" aria-label="App suchen">
+  </div>
+</div>
+
+<main class="band"><div class="wrap" id="list"></div></main>
+
+<footer class="band"><div class="wrap">© 2026 Tessera. Links auf claude.ai öffnen sich nur, wenn die App geteilt ist. Lokale Apps laufen nur auf dem eigenen PC. Stand: 21. Dezember 2026.</div></footer>
+
+<script>
+{
+const G={
+ chart:'<path d="M4 19h16"/><path d="M6 15l4-5 3 3 5-7"/>',
+ tools:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',
+ tv:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ wave:'<path d="M2 17c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/><path d="M6 11l4-6 4 6"/>',
+ city:'<path d="M3 20h18M5 20V9l4-3v14M9 20V4h6v16M15 20v-9h4v9"/>',
+ chess:'<path d="M8 20h8M9 17h6l-1-7h-4zM10 10a2 2 0 1 1 4 0"/><circle cx="12" cy="5" r="2"/>',
+ doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+ fit:'<path d="M3 12h3l3-7 4 14 3-7h5"/>',
+ card:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ scan:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ bank:'<path d="M3 10 12 4l9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ flask:'<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/>',
+ route:'<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h5a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/>',
+ grid:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/>'
+};
+const C={live:['Live','var(--live)'],game:['Spiele','var(--game)'],tool:['Werkzeuge','var(--tool)']};
+const A=(u)=>'https://claude.ai/artifact/'+u;
+const apps=[
+ {n:'Aktienkompass',c:'live',g:'chart',k:'Web-App · aktienkompass.app',d:'Börsen-App für Privatanleger: Aktien, ETFs und Krypto finden, mit Strategien bewerten, Depot verfolgen. Mit KI-Coach und Musterdepot.',f:['42\'000+ Aktien','5 Sprachen','Free · Pro · Premium'],l:[['Öffnen','https://www.aktienkompass.app/'],['Pitch Deck',A('BWHoRxAizbB4XyfR61WH87'),1]]},
+ {n:'WerkSuite',c:'live',g:'tools',k:'Browser · GitHub Pages',d:'16 Kreativ- und Büroprogramme im Browser: Bild, Foto, Vektor, PDF, Video, Text, Tabellen, Folien, Audio, CAD. Ohne Konto, Dateien bleiben lokal.',f:['16 Programme','Offline','Pro CHF 2.–/Mt.'],l:[['Öffnen','https://openwars2011.github.io/werksuite/']]},
+ {n:'IPTV Player',c:'live',g:'tv',k:'Windows · Node.js',d:'Kostenloser Player für frei verfügbare Sender aus aller Welt, mit TV-Programm, Live-Sport und Chromecast/AirPlay.',f:['24\'000+ Sender','Windows 10/11','Gratis'],l:[['Website','https://openwars2011.github.io/iptv-player/'],['Download','https://github.com/OpenWars2011/iptv-player/releases/latest',1]]},
+ {n:'Grammatik-Adventskalender',c:'live',g:'cal',k:'Claude-Artifact · öffentlich',d:'Premium-Adventskalender mit einer Grammatik-Übung pro Tag.',f:['Öffentlich geteilt'],l:[['Öffnen',A('4UMQqtzCNGCVqZomeDvJ5n')]]},
+ {n:'Der Alchemist',c:'game',g:'flask',k:'Rätselspiel im Browser',d:'Point-and-Click-Escape-Game für den Chemieunterricht: Ein Alchemistenlabor erkunden, fünf Aufgaben zu Dichte, Destillation, Formeln, Reaktionsgleichungen und Stoffmenge lösen und so einen QR-Code vervollständigen. Mit Urkunde am Ende.',f:['Gruppenspiel','5 Aufgaben','Mit Lösungen für Lehrpersonen'],l:[['Spielen',A('Qp4GBGrZ4vsVz85WMmJYea')]]},
+ {n:'Zugzwang',c:'game',g:'chess',k:'Schach-Plattform · GitHub Pages',d:'Schach gegen Stockfish und online, mit Taktik-Training, Eröffnungen, Partie-Analyse, Wertungen und Profil.',f:['Stockfish','Online-Modus','PWA'],l:[['Spielen','https://openwars2011.github.io/zugzwang/']]},
+ {n:'SwissFormAI',c:'tool',g:'doc',k:'KI-Assistent',d:'Schreibt Schweizer Briefe und Formulare im Chat, mit fertigem A4-Brief daneben zum Prüfen und Anpassen.',f:['Chat + Briefvorschau','Hell & dunkel'],l:[['Öffnen',A('2K8XpcxYrk2cZv3PvpKHRn')]]},
+ {n:'Formel Fitness',c:'tool',g:'fit',k:'Rechner',d:'Kalorien- und Makro-Rechner in drei Schritten: Abfrage, Rechenweg, Ergebnis mit Protein, Fett und Kohlenhydraten.',f:['Rechenweg sichtbar'],l:[['Öffnen',A('X2qqPWtq2k1RkncjpbdfJE')]]},
+ {n:'Lernwerk',c:'tool',g:'card',k:'Lernkarten',d:'Lernkarten-App zum Lernen und Wiederholen von Stoff.',f:[],l:[['Öffnen',A('EaM9D1mRDURDWNTJWUscWb')]]},
+ {n:'Termino',c:'tool',g:'clock',k:'Terminbuchung',d:'Termine online buchen lassen: freie Zeiten anzeigen, Termin wählen, bestätigen.',f:[],l:[['Öffnen',A('G7VrEMFQBv2iaA11VCYVAX')]]},
+ {n:'GeoTrace',c:'tool',g:'route',k:'Node-Server · nur lokal',d:'Traceroute auf der Weltkarte: zeigt den Weg eines Datenpakets durchs Internet, mit Standort jedes Knotens, Netzbetreibern, Unterseekabeln und wählbarem Startort irgendwo auf der Welt. Start mit node server.js.',f:['Live-Messungen','Weltkarte','Node.js'],p:'C:\\Users\\bence\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\092e7845-8f4b-49c8-8ed7-51cfd5532c0b\\64d59197-78c4-46e5-8ebb-d4031a84f447\\scratch-2026-12-03-6d6974'},
+ {n:'Klarblick',c:'tool',g:'scan',k:'PWA + Server · nur lokal',d:'Lebensmittel und Kosmetik scannen, bewerten und gesündere Alternativen finden. Mit Konten, Pro-Abo und Daten-Sync.',f:['Node.js','Stripe'],l:[['',''],],p:'C:\\Users\\bence\\Klarblick'},
+ {n:'Meine KI',c:'tool',g:'spark',k:'Lokaler Server · nur lokal',d:'Eigene KI-Oberfläche auf dem PC, mit Bilder-KI und Start ohne Fenster.',f:['Node.js'],p:'C:\\Users\\bence\\Meine KI'},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=g=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+G[g]+'</svg>';
+const id=a=>a.n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+let cat='all';
+const $=i=>document.getElementById(i);
+
+$('stats').innerHTML=[[apps.length,'Apps'],[apps.filter(a=>a.c==='live').length,'live im Netz'],[apps.filter(a=>a.c==='game').length,'Spiele']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+$('mosaic').innerHTML=apps.slice(0,18).map(a=>`<a href="#${id(a)}" title="${esc(a.n)}" aria-label="${esc(a.n)}">${svg(a.g)}</a>`).join('');
+$('chips').innerHTML=[['all','Alle','var(--ink)'],...Object.entries(C).map(([k,[t,c]])=>[k,t,c])].map(([k,t,c])=>`<button data-c="${k}" style="--c:${c}" aria-pressed="${k===cat}"><i></i>${t}</button>`).join('');
+
+function card(a){
+  const c=C[a.c][1];
+  const links=(a.l||[]).filter(x=>x[0]).map(([t,u,g])=>`<a href="${esc(u)}" target="_blank" rel="noopener"${g?' class="g"':''}>${esc(t)} ↗</a>`).join('');
+  const local=a.p?`<button data-p="${esc(a.p)}">Pfad kopieren</button><code>${esc(a.p)}</code>`:'';
+  return `<article class="app" id="${id(a)}" style="--c:${c}"><div class="top"><span class="ico">${svg(a.g)}</span><div><h3>${esc(a.n)}</h3><div class="k">${esc(a.k)}</div></div></div><p>${esc(a.d)}</p>${a.f.length?`<div class="facts">${a.f.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}<div class="links">${links}${local}</div></article>`;
+}
+function draw(){
+  const q=$('q').value.trim().toLowerCase();
+  const hit=a=>(cat==='all'||a.c===cat)&&(!q||(a.n+' '+a.d+' '+a.k).toLowerCase().includes(q));
+  const html=Object.entries(C).map(([k,[t]])=>{const r=apps.filter(a=>a.c===k&&hit(a));return r.length?`<section><h2>${t} <small>${r.length}</small></h2><div class="grid">${r.map(card).join('')}</div></section><br>`:''}).join('');
+  $('list').innerHTML=html||'<p class="empty">Keine App passt zur Suche.</p>';
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);draw()});
+$('q').addEventListener('input',draw);
+$('list').addEventListener('click',async e=>{const b=e.target.closest('button[data-p]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.p);b.textContent='Kopiert'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Pfad kopieren',1800)});
+$('mosaic').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;cat='all';$('q').value='';for(const x of $('chips').children)x.setAttribute('aria-pressed',x.dataset.c==='all');draw()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',apps.map(a=>({App:a.n,Bereich:C[a.c][0],Art:a.k,Beschreibung:a.d,Link:(a.l||[]).filter(x=>x[0]).map(x=>x[1]).join(' ')||a.p}))));
+draw();
+}
+</script>
+</body>
+</html>
