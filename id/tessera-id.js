@@ -87,6 +87,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const MARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 
 function mount() {
+  if (!ON) return;   // Nicht eingerichtet: keinen Knopf zeigen, die Seite läuft wie bisher
   document.addEventListener('click', () => { const m = root.getElementById('mn'), b = root.getElementById('me'); if (m && !m.hidden) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
   const slot = document.querySelector('[data-tessera-id]');
   if (slot) slot.appendChild(host); else { W.classList.add('float'); document.body.appendChild(host); }
