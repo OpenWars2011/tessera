@@ -59,7 +59,8 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .mark i:nth-child(3) { background: var(--iptv); }
 .mark i:nth-child(4) { background: transparent; border: 1.5px dashed var(--muted); }
 .brand b { font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
-nav { display: flex; gap: 22px; font-size: 15px; }
+nav { display: flex; gap: 20px; font-size: 15px; flex-wrap: wrap; }
+footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
 nav a { text-decoration: none; color: var(--muted); }
 nav a:hover { color: var(--ink); }
 
@@ -146,10 +147,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </a>
     <nav aria-label="Hauptnavigation">
       <a href="#projekte">Projekte</a>
-      <a href="#brief">Über uns</a>
-      <a href="#aktienkompass">Aktienkompass</a>
-      <a href="#werksuite">WerkSuite</a>
-      <a href="#iptv">IPTV Player</a>
+      <a href="unternehmen.html">Unternehmen</a>
+      <a href="vision.html">Vision</a>
+      <a href="investoren.html">Investor Relations</a>
+      <a href="presse.html">Presse</a>
       <a href="apps.html">Alle Apps</a>
     </nav>
     <div data-tessera-id></div>
@@ -307,7 +308,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <footer>
   <div class="wrap">
     <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b style="font-size:17px">Tessera</b></span>
-    <span>Aktienkompass · WerkSuite · IPTV Player &nbsp;·&nbsp; © 2026 Tessera</span>
+    <span><a href="unternehmen.html">Unternehmen</a> · <a href="vision.html">Vision</a> · <a href="investoren.html">Investor Relations</a> · <a href="presse.html">Presse</a> &nbsp;·&nbsp; © 2026 Tessera</span>
   </div>
 </footer>
 </body>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pressebereich von Tessera: Kurzbeschreibung, Logo, Farben, Schriften und Fakten.">
+<title>Presse – Tessera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="/tessera/id/config.js"></script>
+<script src="/tessera/id/tessera-id.js" defer></script>
+<style>
+  .boiler { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; max-width: 68ch; font-size: 16.5px; margin: 0; }
+  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .logobox { border-radius: 20px; padding: 40px 24px; display: grid; place-items: center; border: 1px solid var(--line); }
+  .logobox.light { background: #ffffff; color: #12141a; }
+  .logobox.dark { background: #12141a; color: #eef0f5; }
+  .logobox .brand b { font-size: 34px; }
+  .logobox .mark { grid-template-columns: repeat(2, 20px); gap: 5px; }
+  .logobox .mark i { width: 20px; height: 20px; border-radius: 5px; }
+  .logobox.light .mark i:nth-child(4) { border-color: #5b6070; }
+  .logobox.dark .mark i:nth-child(4) { border-color: #9aa0b2; }
+  .fontrow { display: grid; gap: 14px; }
+  .fontrow div { border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; background: var(--surface); }
+  .fontrow small { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+  .copied { font-family: var(--f-mono); font-size: 13px; color: var(--kompass); align-self: center; }
+  @media (max-width: 860px) { .logos { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Tessera Startseite">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <b>Tessera</b>
+    </a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="index.html#projekte">Projekte</a>
+      <a href="unternehmen.html">Unternehmen</a>
+      <a href="vision.html">Vision</a>
+      <a href="investoren.html">Investor Relations</a>
+      <a href="presse.html" aria-current="page">Presse</a>
+      <a href="apps.html">Alle Apps</a>
+    </nav>
+    <div data-tessera-id></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="pagehead">
+    <p class="eyebrow">Presse und Medien</p>
+    <h1>Alles für einen Bericht über <span class="i">Tessera</span>.</h1>
+    <p class="lead">Kurzbeschreibung, Logo, Farben und Fakten zum freien Gebrauch in Artikeln über Tessera und seine Marken.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Kurz über Tessera</h2>
+    <div class="body">
+      <p class="boiler" id="boiler">Tessera ist die Dachgesellschaft hinter Aktienkompass, WerkSuite und dem IPTV Player. Aktienkompass hilft Privatanlegern, Aktien zu finden und zu bewerten. WerkSuite bietet 16 Kreativ- und Büro-Programme direkt im Browser. Der IPTV Player bringt kostenloses Fernsehen auf den PC. Alle Apps sind in der Grundversion gratis und teilen sich ein gemeinsames Konto, die Tessera ID.</p>
+      <div class="links">
+        <button class="cta" type="button" id="copy">Text kopieren</button>
+        <span class="copied" id="copied" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Logo</h2>
+    <div class="body">
+      <div class="logos">
+        <div class="logobox light"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Tessera</b></span></div>
+        <div class="logobox dark"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Tessera</b></span></div>
+      </div>
+      <ul class="ticks" style="margin-top:22px">
+        <li>Das Zeichen besteht aus vier Feldern. Drei sind farbig, eins ist gestrichelt und leer.</li>
+        <li>Die Farben und die Reihenfolge der Felder bitte nicht ändern.</li>
+        <li>Rund um das Logo mindestens so viel Platz lassen wie ein Feld breit ist.</li>
+      </ul>
+      <div class="links"><a class="cta" href="logo.svg" download="tessera-logo.svg">Zeichen herunterladen (SVG)</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Farben</h2>
+    <div class="body">
+      <div class="scroll">
+        <table class="table">
+          <thead><tr><th>Farbe</th><th>Steht für</th><th>Hell</th><th>Dunkel</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sw" style="background:#0f8a6c"></span>Grün</td><td>Aktienkompass</td><td class="n">#0F8A6C</td><td class="n">#3FC79F</td></tr>
+            <tr><td><span class="sw" style="background:#3b3fd8"></span>Blau</td><td>WerkSuite</td><td class="n">#3B3FD8</td><td class="n">#8C8FF7</td></tr>
+            <tr><td><span class="sw" style="background:#e0552f"></span>Orange</td><td>IPTV Player</td><td class="n">#E0552F</td><td class="n">#FF8A63</td></tr>
+            <tr><td><span class="sw" style="background:#12141a"></span>Tinte</td><td>Text und Logo</td><td class="n">#12141A</td><td class="n">#EEF0F5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Schriften</h2>
+    <div class="body fontrow">
+      <div><small>Titel</small><span style="font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:-0.02em">Bricolage Grotesque</span></div>
+      <div><small>Text</small><span style="font-size:20px">IBM Plex Sans</span></div>
+      <div><small>Zahlen und Labels</small><span style="font-family:var(--f-mono);font-size:18px">IBM Plex Mono</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Fakten</h2>
+    <div class="body">
+      <dl class="facts">
+        <div><dt>Marken</dt><dd>3</dd></div>
+        <div><dt>Apps</dt><dd>13</dd></div>
+        <div><dt>Aktien im Aktienkompass</dt><dd>42'000+</dd></div>
+        <div><dt>Sender im IPTV Player</dt><dd>24'000+</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Kontakt</h2>
+    <div class="body">
+      <div class="prose"><p>Für Interviews, Bilder oder Fragen erreichst du uns über GitHub.</p></div>
+      <div class="links"><a class="cta" href="https://github.com/OpenWars2011" target="_blank" rel="noopener">Tessera auf GitHub ↗</a></div>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Weiterlesen">
+    <a href="unternehmen.html"><small>Über uns</small><b>Unternehmen</b></a>
+    <a href="vision.html"><small>Wohin wir wollen</small><b>Vision</b></a>
+    <a href="investoren.html"><small>Für Investoren</small><b>Investor Relations</b></a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Tessera</b></span>
+      <p>Die Dachgesellschaft hinter Aktienkompass, WerkSuite und dem IPTV Player. © 2026 Tessera</p>
+    </div>
+    <div><h4>Marken</h4><ul><li><a href="https://www.aktienkompass.app/">Aktienkompass</a></li><li><a href="https://openwars2011.github.io/werksuite/">WerkSuite</a></li><li><a href="https://openwars2011.github.io/iptv-player/">IPTV Player</a></li><li><a href="apps.html">Alle Apps</a></li></ul></div>
+    <div><h4>Unternehmen</h4><ul><li><a href="unternehmen.html">Über Tessera</a></li><li><a href="vision.html">Vision</a></li><li><a href="investoren.html">Investor Relations</a></li><li><a href="presse.html">Presse</a></li></ul></div>
+    <div><h4>Konto</h4><ul><li><a href="konto.html">Mein Tessera-Konto</a></li><li><a href="https://github.com/OpenWars2011">GitHub</a></li></ul></div>
+  </div>
+</footer>
+<script>
+document.getElementById('copy').addEventListener('click', async () => {
+  const out = document.getElementById('copied');
+  const text = document.getElementById('boiler').textContent.trim();
+  try { await navigator.clipboard.writeText(text); out.textContent = 'Kopiert.'; }
+  catch (e) { out.textContent = 'Kopieren ging nicht. Bitte Text markieren.'; }
+  setTimeout(() => { out.textContent = ''; }, 2500);
+});
+</script>
+</body>
+</html>
