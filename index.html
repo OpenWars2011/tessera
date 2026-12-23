@@ -133,9 +133,25 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 }
 @media (max-width: 480px) { nav { gap: 16px; } .hero h1 span { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+
+[data-tessera-id]:empty { display: none; }
+/* Aus dem Unternehmen */
+.corp { padding-block: 72px 8px; border-top: 1px solid var(--line); margin-top: 32px; }
+.corp-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+.corp a { text-decoration: none; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); transition: transform .25s ease; min-width: 0; }
+.corp a:hover { transform: translateY(-4px); }
+.corp a.feat { grid-row: span 2; background: var(--werk-soft); border-color: transparent; justify-content: space-between; }
+.corp small { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.corp b { font-family: var(--f-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.1; }
+.corp a.feat b { font-size: clamp(30px, 3.6vw, 42px); }
+.corp p { margin: 0; color: var(--muted); font-size: 15px; }
+.corp .go { font-family: var(--f-mono); font-size: 13px; color: var(--werk); margin-top: auto; }
+@media (max-width: 860px) { .corp-grid { grid-template-columns: minmax(0, 1fr); } .corp a.feat { grid-row: auto; } }
+@media (prefers-reduced-motion: reduce) { .corp a { transition: none; } .corp a:hover { transform: none; } }
 </style>
 <script src="/tessera/id/config.js"></script>
 <script src="/tessera/id/tessera-id.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
 
@@ -145,7 +161,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <b>Tessera</b>
     </a>
-    <nav aria-label="Hauptnavigation">
+    <nav class="main" aria-label="Hauptnavigation">
       <a href="unternehmen.html">Unternehmen</a>
       <a href="vision.html">Vision</a>
       <a href="news.html">News</a>
@@ -305,6 +321,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
     </article>
   </div>
+  <section class="corp" id="unternehmen">
+    <div class="wrap">
+      <p class="eyebrow">Aus dem Unternehmen</p>
+      <div class="corp-grid">
+        <a class="feat" href="aktionaersbrief.html"><div><small>Neu · Aktionärsbrief 2026</small><b>Das erste Jahr von Tessera</b><p style="margin-top:12px">Drei Marken, ein Konto, was gut lief und was nicht, und wohin wir 2027 wollen. Auch als PDF.</p></div><span class="go">Brief lesen →</span></a>
+        <a href="vision.html"><small>Vision</small><b>Gute Software, die jeder versteht</b><span class="go">Mehr →</span></a>
+        <a href="investoren.html"><small>Investor Relations</small><b>Tessera für Investoren</b><span class="go">Mehr →</span></a>
+        <a href="news.html"><small>News</small><b>Was es Neues gibt</b><span class="go">Mehr →</span></a>
+        <a href="unternehmen.html"><small>Unternehmen</small><b>Viele Steine, ein Bild</b><span class="go">Mehr →</span></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>

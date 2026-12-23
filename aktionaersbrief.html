@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="site.css">
 <script src="/tessera/id/config.js"></script>
 <script src="/tessera/id/tessera-id.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
 
@@ -34,71 +35,162 @@
 </header>
 
 <main class="wrap">
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
   <section class="pagehead">
     <p class="eyebrow"><a href="investoren.html" style="text-decoration:none">Investor Relations</a> · Aktionärsbrief</p>
     <h1>Aktionärsbrief <span class="a">2026</span>.</h1>
-    <p class="lead">Ein Rückblick auf das erste Jahr von Tessera und ein Ausblick auf 2027. Ohne Zahlenkolonnen, dafür mit dem, was wirklich passiert ist.</p>
-    <div class="letterhead"><span>Geschäftsjahr 2026</span><span>Veröffentlicht im Dezember 2026</span><span>Lesezeit etwa 6 Minuten</span></div>
+    <p class="lead">Ein ausführlicher Rückblick auf das erste Jahr von Tessera und ein Ausblick auf 2027 und darüber hinaus. Ohne Zahlenkolonnen, dafür mit allem, was wirklich passiert ist, und mit dem, was wir daraus machen wollen.</p>
+    <div class="letterhead"><span>Geschäftsjahr 2026</span><span>Veröffentlicht im Dezember 2026</span><span>Lesezeit etwa 14 Minuten</span></div>
+    <div class="links noprint">
+      <a class="cta" href="aktionaersbrief-2026.pdf" download>Als PDF herunterladen</a>
+      <a class="cta ghost" href="investoren.html#kontakt">Kontakt für Investoren</a>
+    </div>
   </section>
 
   <section class="sec">
-    <nav class="toc" aria-label="Inhalt des Briefs">
+    <nav class="toc noprint" aria-label="Inhalt des Briefs">
       <a href="#t1">Ein Jahr Tessera</a>
-      <a href="#t2">Drei Marken</a>
-      <a href="#t3">Ein Konto für alles</a>
-      <a href="#t4">Was wir gelernt haben</a>
-      <a href="#t5">Was nicht gut lief</a>
-      <a href="#t6">Prioritäten für 2027</a>
-      <a href="#t7">Wie wir entscheiden</a>
-      <a href="#t8">Danke</a>
+      <a href="#t2">Warum ein Dach</a>
+      <a href="#t3">Aktienkompass</a>
+      <a href="#t4">WerkSuite</a>
+      <a href="#t5">IPTV Player</a>
+      <a href="#t6">Die kleineren Projekte</a>
+      <a href="#t7">Ein Konto für alles</a>
+      <a href="#t8">Wie wir bauen</a>
+      <a href="#t9">Nutzer und ihre Daten</a>
+      <a href="#t10">Was wir gelernt haben</a>
+      <a href="#t11">Was nicht gut lief</a>
+      <a href="#t12">Wie wir mit Geld umgehen</a>
+      <a href="#t13">Risiken</a>
+      <a href="#t14">Prioritäten für 2027</a>
+      <a href="#t15">Der lange Blick</a>
+      <a href="#t16">Wie wir entscheiden</a>
+      <a href="#t17">Danke</a>
     </nav>
     <article class="letterbody">
       <p>Liebe Aktionärinnen und Aktionäre, liebe Freundinnen und Freunde von Tessera,</p>
-      <p>dies ist der erste Brief, den Tessera an Menschen schreibt, die an unsere Arbeit glauben. Wir wollen ihn jedes Jahr schreiben. Er soll erklären, was wir getan haben, warum wir es so getan haben und was als Nächstes kommt.</p>
+      <p>dies ist der erste Brief, den Tessera an Menschen schreibt, die an unsere Arbeit glauben. Wir wollen ihn von jetzt an jedes Jahr schreiben. Er soll erklären, was wir getan haben, warum wir es so getan haben und was als Nächstes kommt.</p>
+      <p>Wir haben uns entschieden, in diesem ersten Brief keine Finanzzahlen zu zeigen. Nicht, weil wir etwas verstecken wollen, sondern weil wir nur Zahlen veröffentlichen möchten, die geprüft sind. Stattdessen erzählen wir ausführlich, wie Tessera denkt und arbeitet. Wer verstehen will, wohin eine Firma geht, muss zuerst verstehen, wie sie Entscheidungen trifft.</p>
 
       <h2 id="t1"><span class="n">01</span>Ein Jahr Tessera</h2>
-      <p>Tessera hat 2026 als Sammlung einzelner Projekte angefangen. Am Ende des Jahres ist daraus eine Firma mit einem Dach geworden: drei Marken, ein gemeinsames Konto und eine gemeinsame Art, Software zu bauen.</p>
-      <p>Der Name kommt von den kleinen Steinen eines Mosaiks. Jeder Stein hat seine eigene Farbe, erst zusammen ergeben sie ein Bild. Genau so wollen wir wachsen: nicht mit einer riesigen App, sondern mit mehreren guten, die zusammenpassen.</p>
+      <p>Tessera hat 2026 nicht als Firma angefangen, sondern als Sammlung von Ideen. Am Anfang standen einzelne Programme: eine App für Aktien, ein Player für Fernsehsender, ein paar Werkzeuge im Browser. Jedes Projekt hatte seinen eigenen Namen, sein eigenes Aussehen und seinen eigenen Code.</p>
+      <p>Im Lauf des Jahres wurde klar, dass diese Projekte mehr gemeinsam haben, als es auf den ersten Blick scheint. Sie richten sich an Menschen, die gute Software wollen, aber keine Lust auf komplizierte Bedienung, teure Abos oder versteckte Datensammlung haben. Sie werden alle auf dieselbe Art gebaut. Und sie profitieren voneinander, wenn man sie zusammenführt.</p>
+      <p>Am Ende des Jahres ist aus dieser Sammlung eine Firma mit einem Dach geworden: drei Marken, eine Reihe kleinerer Projekte, ein gemeinsames Konto und eine gemeinsame Art, Software zu bauen. Dieser Brief erzählt, wie es dazu kam.</p>
 
-      <h2 id="t2"><span class="n">02</span>Drei Marken</h2>
-      <p><b>Aktienkompass</b> ist unsere grösste Marke. Die App hilft Privatanlegern, Aktien zu finden, zu bewerten und das eigene Depot zu verstehen. 2026 kamen ein KI-Coach, ein Musterdepot mit Spielgeld und eine Akademie für Schulen dazu. Aktienkompass ist die Marke, mit der wir am meisten Geld verdienen wollen.</p>
-      <p><b>WerkSuite</b> zeigt, was im Browser möglich ist. Sechzehn Programme für Bilder, Texte, Tabellen, Videos und mehr, ohne Installation. Die Dateien bleiben auf dem Gerät der Nutzer. Für uns ist die WerkSuite der Beweis, dass gute Software nicht teuer sein muss.</p>
-      <p>Der <b>IPTV Player</b> ist unser Gratis-Produkt. Er bringt frei verfügbare Sender aus aller Welt auf den PC und auf den Fernseher. Er verdient kein Geld, aber er macht Tessera bekannt.</p>
+      <h2 id="t2"><span class="n">02</span>Warum ein Dach</h2>
+      <p>Der Name Tessera kommt von den kleinen Steinen eines Mosaiks. Jeder Stein hat seine eigene Farbe und seine eigene Form. Für sich allein ist er unscheinbar. Erst zusammen ergeben sie ein Bild.</p>
+      <p>So wollen wir wachsen. Wir glauben nicht an die eine riesige App, die alles können soll. Solche Apps werden mit der Zeit schwerfällig, unübersichtlich und schwer zu ändern. Wir bauen lieber mehrere Apps, die jeweils eine Sache richtig gut machen, und verbinden sie dort, wo es den Nutzern hilft.</p>
+      <p>Das Dach Tessera hat drei Aufgaben. Erstens sorgt es für gemeinsame Technik, damit nicht jede Marke dieselben Probleme neu lösen muss. Zweitens gibt es den Nutzern ein gemeinsames Konto, damit sie sich nicht überall neu anmelden müssen. Drittens achtet es darauf, dass alle Marken denselben Qualitätsanspruch haben: klare Sprache, faire Preise und Respekt vor den Daten der Nutzer.</p>
       <blockquote>Wir bauen lieber drei Apps, die man wirklich benutzt, als zehn, die nur gut aussehen.</blockquote>
+      <p>Das vierte Feld in unserem Logo ist absichtlich leer. Es steht für die nächste Marke, die wir noch nicht kennen. Wir wollen es erst füllen, wenn ein Projekt wirklich bereit dafür ist.</p>
 
-      <h2 id="t3"><span class="n">03</span>Ein Konto für alles</h2>
-      <p>Die wichtigste Entscheidung des Jahres war die <b>Tessera ID</b>. Sie ist ein Konto, mit dem man sich in mehreren Tessera-Apps anmelden kann. Zuerst funktioniert sie in Aktienkompass und in der WerkSuite.</p>
-      <p>Damit verbunden ist <b>Tessera Plus</b>: Wer bei Aktienkompass zahlt, bekommt WerkSuite Pro dazu. Das ist der erste Schritt zu einem Abo, das alle Marken verbindet. Jede neue App startet so nicht bei null, sondern mit Nutzern, die Tessera schon kennen.</p>
+      <h2 id="t3"><span class="n">03</span>Aktienkompass</h2>
+      <p>Aktienkompass ist unsere grösste und wichtigste Marke. Die App hilft Privatanlegern, Aktien, ETFs und Kryptowährungen zu finden, zu bewerten und das eigene Depot zu verstehen. Sie richtet sich an Menschen, die selbst investieren wollen, aber nicht den ganzen Tag Börsenberichte lesen können.</p>
+      <p>Das Herz von Aktienkompass sind bewährte Bewertungsmethoden, die sonst nur in Fachbüchern stehen. Die App rechnet sie automatisch aus und erklärt das Ergebnis in einfachen Sätzen. Dazu kommt eine Aktienseite mit fairem Wert, Burggraben-Check und Bilanz-Ampel. So sieht man auf einen Blick, ob eine Firma solide dasteht.</p>
+      <p>2026 kamen mehrere grosse Bausteine dazu. Der <b>KI-Coach</b> beantwortet Fragen zu Aktien und zum eigenen Depot. Das <b>Musterdepot</b> mit Spielgeld erlaubt es, Strategien ohne echtes Risiko auszuprobieren, sogar mit einer Zeitreise in vergangene Jahre. Die <b>Akademie</b> bringt Grundwissen über Geld und Börse bei und bietet eigene Klassen für Schulen an. Wir halten das für besonders wichtig: Wer früh lernt, wie Geld funktioniert, trifft später bessere Entscheidungen.</p>
+      <p>Aktienkompass ist die Marke, mit der wir am meisten Geld verdienen wollen. Die Grundversion ist gratis. Wer mehr Funktionen braucht, wählt einen der beiden bezahlten Pläne. Die Preise sind bewusst tief gehalten, damit sich auch kleine Anleger ein gutes Werkzeug leisten können.</p>
 
-      <h2 id="t4"><span class="n">04</span>Was wir gelernt haben</h2>
+      <h2 id="t4"><span class="n">04</span>WerkSuite</h2>
+      <p>Die WerkSuite ist eine Sammlung von Kreativ- und Büro-Programmen, die direkt im Browser laufen. Bilder bearbeiten, Logos zeichnen, Videos schneiden, Texte schreiben, Tabellen rechnen, Präsentationen bauen, PDFs bearbeiten, Audio aufnehmen: Alles geht ohne Installation.</p>
+      <p>Das Besondere an der WerkSuite ist, was sie nicht tut. Sie lädt keine Dateien in eine Cloud hoch. Alles, was man bearbeitet, bleibt auf dem eigenen Gerät. Man braucht nicht einmal ein Konto. Die Programme benutzen die Menüs und Tastenkürzel, die man von bekannten Programmen schon kennt, damit niemand umlernen muss.</p>
+      <p>Für Tessera ist die WerkSuite mehr als ein Produkt. Sie ist der Beweis, dass gute Software nicht teuer sein muss und dass ein moderner Browser heute fast alles kann, wofür man früher teure Programme gebraucht hat. Viele technische Lösungen, die wir für die WerkSuite entwickelt haben, nutzen wir inzwischen auch in anderen Projekten.</p>
+      <p>Die WerkSuite ist in der Grundversion gratis. Mit WerkSuite Pro gibt es zusätzliche Funktionen für einen kleinen Monatsbetrag. Seit Dezember ist WerkSuite Pro in Tessera Plus enthalten. Dazu mehr im Kapitel über die Tessera ID.</p>
+
+      <h2 id="t5"><span class="n">05</span>IPTV Player</h2>
+      <p>Der IPTV Player ist unser Gratis-Produkt. Er bringt frei verfügbare Fernseh- und Radiosender aus aller Welt auf den Windows-PC. Mit einem Klick läuft ein Sender auch auf dem Fernseher, über Chromecast, AirPlay oder DLNA. Dazu kommen ein TV-Programm, Live-Sport mit Ergebnissen und Tabellen, Nachrichten und ein Sender-Check, der zeigt, welche Sender gerade funktionieren.</p>
+      <p>Der IPTV Player verdient kein Geld, und das soll vorerst so bleiben. Er hat eine andere Aufgabe: Er macht Tessera bekannt und zeigt, dass wir auch Programme bauen können, die direkt auf dem Computer laufen und mit anderen Geräten im Haus zusammenarbeiten.</p>
+      <p>Wir wissen, dass der IPTV Player von Quellen abhängt, die wir nicht selbst kontrollieren. Deshalb spielen wir ausschliesslich frei verfügbare Sender ab und prüfen laufend, welche Quellen noch funktionieren.</p>
+
+      <h2 id="t6"><span class="n">06</span>Die kleineren Projekte</h2>
+      <p>Neben den drei Marken entstehen bei Tessera laufend kleinere Projekte. Manche sind Experimente, manche sind Spiele, manche sind nützliche Werkzeuge für den Alltag.</p>
       <ul class="ticks">
-        <li style="--c:var(--kompass)"><b>Einfach schlägt vollständig.</b> Die Funktionen, die am meisten benutzt werden, sind die, die man ohne Erklärung versteht.</li>
-        <li style="--c:var(--werk)"><b>Gratis baut Vertrauen.</b> Wer eine App zuerst ohne Konto ausprobieren kann, bleibt eher.</li>
+        <li style="--c:var(--iptv)"><b>Zugzwang</b> ist ein Strategiespiel, das direkt im Browser läuft und Online-Partien gegen andere Spieler erlaubt.</li>
+        <li style="--c:var(--werk)"><b>Der Alchemist</b> ist ein Spiel, in dem man Elemente mischt und Neues entdeckt.</li>
+        <li style="--c:var(--kompass)"><b>Lernwerk</b> und der <b>Grammatik-Adventskalender</b> helfen beim Lernen, mit kurzen Aufgaben statt langer Texte.</li>
+        <li><b>Termino</b>, <b>SwissFormAI</b>, <b>Formel Fitness</b> und <b>GeoTrace</b> sind Werkzeuge für Termine, Formulare, Training und Netzwerk-Analyse.</li>
+      </ul>
+      <p>Diese Projekte haben für uns zwei Aufgaben. Sie sind ein Labor, in dem wir neue Techniken ausprobieren, ohne eine grosse Marke zu gefährden. Und sie sind Kandidaten für das vierte Feld: Wenn eines davon viele begeisterte Nutzer findet, kann es zu einer eigenen Marke wachsen.</p>
+      <p>Wir haben 2026 auch Projekte wieder eingestellt. Das gehört dazu. Nicht jede Idee passt zu Tessera, und es ist besser, früh aufzuhören, als ein Projekt halbherzig weiterzuführen.</p>
+
+      <h2 id="t7"><span class="n">07</span>Ein Konto für alles</h2>
+      <p>Die wichtigste Entscheidung des Jahres war die <b>Tessera ID</b>. Sie ist ein Konto, mit dem man sich in mehreren Tessera-Apps anmelden kann. Man merkt sich ein Passwort statt vieler und verwaltet seine Angaben an einem Ort.</p>
+      <p>Die Tessera ID läuft über den Server von Aktienkompass. Andere Apps fragen dort nach, wer sich anmeldet, und bekommen nur die Angaben, die sie wirklich brauchen. Die WerkSuite zum Beispiel erfährt nur die E-Mail-Adresse, eine Kennung und den Plan. Die Anmeldung bleibt freiwillig: Wer die WerkSuite ohne Konto nutzen will, kann das weiterhin tun.</p>
+      <p>Mit der Tessera ID verbunden ist <b>Tessera Plus</b>. Wer bei Aktienkompass einen bezahlten Plan hat, bekommt WerkSuite Pro dazu. Das ist der erste Schritt zu einem Abo, das alle Marken verbindet.</p>
+      <p>Warum ist das so wichtig? Weil es die Art verändert, wie Tessera wächst. Bisher musste jede neue App ihre Nutzer von null an gewinnen. Mit der Tessera ID startet jede neue App mit Menschen, die Tessera schon kennen und ihr vertrauen. Und jeder, der Tessera Plus bezahlt, hat einen Grund mehr, dabeizubleiben.</p>
+
+      <h2 id="t8"><span class="n">08</span>Wie wir bauen</h2>
+      <p>Bei Tessera entwickeln wir alles selbst, von der Datenbank bis zur Oberfläche. Das dauert manchmal länger, als fertige Bausteine einzukaufen. Aber es hat drei grosse Vorteile: Wir wissen genau, was in unseren Produkten steckt. Wir können Fehler selbst und schnell beheben. Und wir hängen nicht von Lizenzen ab, deren Preise andere bestimmen.</p>
+      <p>Wo immer es geht, lassen wir Programme direkt im Browser oder auf dem Gerät der Nutzer laufen. Das ist gut für den Datenschutz, weil weniger Daten unterwegs sind. Es ist gut für die Geschwindigkeit, weil nichts auf einen Server warten muss. Und es ist gut für unsere Kosten, weil wir weniger Server brauchen.</p>
+      <p>Ein grosser Teil unseres Codes ist öffentlich auf GitHub. Jeder kann nachsehen, wie unsere Apps funktionieren, Fehler melden und Verbesserungen vorschlagen. Wir sehen das als Zeichen von Vertrauen und als Qualitätskontrolle: Code, den andere lesen können, muss sauber sein.</p>
+      <p>Wir nutzen auch künstliche Intelligenz, beim Bauen der Apps und in den Apps selbst. Der KI-Coach in Aktienkompass ist ein Beispiel. Dabei gilt für uns eine klare Regel: Die KI hilft und erklärt, aber die Entscheidung trifft immer der Mensch.</p>
+
+      <h2 id="t9"><span class="n">09</span>Nutzer und ihre Daten</h2>
+      <p>Wir verkaufen keine Daten. Wir zeigen keine Werbung. Wir benutzen keine Tracking- oder Analyse-Dienste, die das Verhalten unserer Nutzer über verschiedene Websites hinweg verfolgen. Das ist keine Werbebotschaft, sondern eine Geschäftsentscheidung.</p>
+      <p>Viele Gratis-Apps verdienen ihr Geld damit, dass sie ihre Nutzer beobachten und dieses Wissen weiterverkaufen. Wir haben uns bewusst dagegen entschieden. Unser Geld soll von zufriedenen Kunden kommen, die für einen echten Mehrwert bezahlen. Das ist der langsamere Weg, aber er baut Vertrauen auf, und Vertrauen ist das Wertvollste, was eine Software-Firma haben kann.</p>
+      <p>Wir nehmen Rückmeldungen ernst. Viele Funktionen in unseren Apps gibt es nur, weil jemand einen Fehler gemeldet oder eine Idee geschickt hat. Wir wollen diesen direkten Draht zu den Nutzern behalten, auch wenn Tessera grösser wird.</p>
+
+      <h2 id="t10"><span class="n">10</span>Was wir gelernt haben</h2>
+      <ul class="ticks">
+        <li style="--c:var(--kompass)"><b>Einfach schlägt vollständig.</b> Die Funktionen, die am meisten benutzt werden, sind die, die man ohne Erklärung versteht. Eine Funktion, die niemand findet, existiert für die Nutzer nicht.</li>
+        <li style="--c:var(--werk)"><b>Gratis baut Vertrauen.</b> Wer eine App zuerst ohne Konto und ohne Bezahlung ausprobieren kann, bleibt eher und empfiehlt sie weiter.</li>
         <li style="--c:var(--iptv)"><b>Gemeinsame Technik spart Zeit.</b> Jede neue App wurde schneller fertig, weil sie auf dem aufbauen konnte, was schon da war.</li>
+        <li><b>Fertig ist besser als perfekt.</b> Eine App, die Menschen heute benutzen können, lehrt uns mehr als ein Plan, der noch monatelang verfeinert wird.</li>
+        <li><b>Sprache ist Teil des Produkts.</b> Ein klarer Satz auf einem Knopf hilft oft mehr als eine neue Funktion.</li>
       </ul>
 
-      <h2 id="t5"><span class="n">05</span>Was nicht gut lief</h2>
-      <p>Wir haben 2026 zu viele Projekte gleichzeitig angefangen. Einige davon haben wir wieder eingestellt, weil sie nicht zu Tessera gepasst haben. Das war richtig, hat aber Zeit gekostet.</p>
-      <p>Bei der Tessera ID haben wir zuerst zwei verschiedene Wege ausprobiert. Heute ist klar: Es gibt genau ein Tessera-Konto, und das läuft über Aktienkompass. Künftig entscheiden wir solche Grundfragen früher.</p>
+      <h2 id="t11"><span class="n">11</span>Was nicht gut lief</h2>
+      <p>Ein ehrlicher Brief muss auch über Fehler sprechen. Hier sind die wichtigsten.</p>
+      <p><b>Zu viele Projekte gleichzeitig.</b> Wir haben 2026 mehr Projekte angefangen, als wir gut betreuen konnten. Einige davon haben wir wieder eingestellt, weil sie nicht zu Tessera gepasst haben. Das war die richtige Entscheidung, hat aber Zeit gekostet, die bei den grossen Marken gefehlt hat.</p>
+      <p><b>Zwei Wege zur Tessera ID.</b> Bei der Tessera ID haben wir zuerst zwei verschiedene technische Wege parallel ausprobiert. Eine Zeit lang gab es dadurch auf einer Website sogar zwei Anmelde-Knöpfe. Heute ist klar: Es gibt genau ein Tessera-Konto, und das läuft über Aktienkompass. Künftig klären wir solche Grundfragen, bevor wir anfangen zu bauen.</p>
+      <p><b>Zu spät an das Gemeinsame gedacht.</b> Unsere Marken sind lange getrennt gewachsen, mit unterschiedlichem Aussehen und unterschiedlicher Technik. Das Zusammenführen unter einem Dach ist aufwendiger, als wenn wir es von Anfang an geplant hätten.</p>
 
-      <h2 id="t6"><span class="n">06</span>Prioritäten für 2027</h2>
+      <h2 id="t12"><span class="n">12</span>Wie wir mit Geld umgehen</h2>
+      <p>Tessera finanziert sich aus eigenen Mitteln. Wir haben kein Geld von aussen aufgenommen, und niemand von aussen bestimmt mit. Das gibt uns Freiheit, langfristig zu denken, zwingt uns aber auch, mit jedem Franken sorgfältig umzugehen.</p>
+      <p>Unser Geschäftsmodell heisst <b>Freemium</b>: Die Grundversion jeder App ist gratis. Ein Teil der Nutzer wechselt in einen günstigen, monatlich kündbaren Plan mit mehr Funktionen. Wir verdienen kein Geld mit Werbung und keines mit Daten.</p>
+      <p>Bei den Ausgaben gilt eine einfache Reihenfolge. Zuerst kommt alles, was die Apps für die Nutzer zuverlässig macht: Server, Datenquellen, Sicherheit. Danach kommt alles, was neue Funktionen möglich macht. Erst ganz am Schluss kommt Werbung für unsere eigenen Produkte. Wir glauben, dass gute Apps sich am besten durch zufriedene Nutzer verbreiten.</p>
+      <p>Weil viele unserer Apps im Browser oder auf dem Gerät laufen, sind unsere laufenden Kosten tief. Das ist ein echter Vorteil gegenüber Anbietern, die für jeden Nutzer teure Rechenleistung bezahlen müssen.</p>
+
+      <h2 id="t13"><span class="n">13</span>Risiken, die wir ernst nehmen</h2>
+      <p><b>Datenanbieter.</b> Aktienkompass braucht Kursdaten von anderen Firmen. Steigen deren Preise oder ändern sie ihre Bedingungen, steigen unsere Kosten. Wir arbeiten daran, nicht von einem einzigen Anbieter abhängig zu sein.</p>
+      <p><b>Ein kleines Team.</b> Tessera ist klein. Fällt jemand aus, verzögern sich neue Funktionen. Wir dokumentieren deshalb sorgfältig und halten unseren Code so einfach wie möglich, damit sich andere schnell einarbeiten können.</p>
+      <p><b>Fremde Quellen.</b> Der IPTV Player spielt frei verfügbare Sender ab. Fallen Quellen weg, sinkt das Angebot. Weil der Player kein Geld verdient, trifft uns das finanziell kaum, aber es betrifft die Nutzer.</p>
+      <p><b>Starker Wettbewerb.</b> In allen drei Märkten gibt es grosse Anbieter mit viel mehr Geld. Wir können nicht lauter sein als sie. Wir wollen einfacher, ehrlicher und günstiger sein.</p>
+      <p><b>Regeln und Gesetze.</b> Finanz-Apps, Datenschutz und Streaming sind Bereiche mit vielen Regeln. Wir verfolgen Änderungen aufmerksam und passen unsere Apps an, bevor es nötig wird.</p>
+
+      <h2 id="t14"><span class="n">14</span>Prioritäten für 2027</h2>
       <ul class="ticks">
-        <li style="--c:var(--kompass)"><b>Tessera ID überall.</b> Auch der IPTV Player, die Spiele und diese Website sollen das gemeinsame Konto nutzen.</li>
-        <li style="--c:var(--werk)"><b>Tessera Plus ausbauen.</b> Ein Abo, das die Pro-Funktionen aller Marken freischaltet.</li>
-        <li style="--c:var(--iptv)"><b>Das vierte Feld füllen.</b> Eine neue Marke, aus den bestehenden Projekten oder ganz neu.</li>
+        <li style="--c:var(--kompass)"><b>Tessera ID überall.</b> Auch der IPTV Player, die Spiele und die Tessera-Website sollen das gemeinsame Konto nutzen.</li>
+        <li style="--c:var(--werk)"><b>Tessera Plus ausbauen.</b> Ein Abo, das die Pro-Funktionen aller Marken freischaltet, mit einem Preis und einer Rechnung.</li>
+        <li style="--c:var(--iptv)"><b>Das vierte Feld füllen.</b> Eine neue Marke, aus den bestehenden Projekten oder ganz neu, aber nur, wenn sie wirklich bereit ist.</li>
+        <li><b>Aktienkompass für Schulen.</b> Die Akademie soll in mehr Klassen ankommen, mit Material, das Lehrpersonen direkt im Unterricht nutzen können.</li>
+        <li><b>Ein Aussehen für alle Marken.</b> Gemeinsame Bausteine, damit sich jede Tessera-App vertraut anfühlt.</li>
         <li><b>Geprüfte Zahlen.</b> Mit dem nächsten Brief wollen wir erstmals geprüfte Kennzahlen zeigen.</li>
       </ul>
 
-      <h2 id="t7"><span class="n">07</span>Wie wir entscheiden</h2>
-      <p>Bei jeder grossen Entscheidung stellen wir drei Fragen: Hilft es den Nutzern wirklich? Passt es zu den anderen Tessera-Marken? Können wir es selbst bauen und pflegen? Wenn eine Antwort Nein ist, lassen wir es.</p>
-      <p>Wir denken langfristig. Eine App, die in fünf Jahren noch gut ist, ist uns wichtiger als eine, die nächste Woche viel Aufmerksamkeit bekommt.</p>
+      <h2 id="t15"><span class="n">15</span>Der lange Blick</h2>
+      <p>Wo soll Tessera in fünf Jahren stehen? Wir stellen uns eine Familie von Apps vor, die zusammen die wichtigsten digitalen Aufgaben im Alltag abdecken: mit Geld umgehen, arbeiten und gestalten, lernen, sich unterhalten. Jede App ist für sich allein gut. Zusammen sind sie besser, weil sie ein Konto, ein Abo und eine gemeinsame Sprache teilen.</p>
+      <p>Wir wollen dabei klein und schnell bleiben, auch wenn Tessera wächst. Lieber wenige Menschen, die viel selbst bauen können, als eine grosse Organisation, in der jede Änderung Monate dauert.</p>
+      <p>Und wir wollen beweisen, dass man mit fairen Preisen und ohne Datenhandel eine gesunde Software-Firma aufbauen kann. Wenn uns das gelingt, ist das vielleicht der wichtigste Beitrag, den Tessera leisten kann.</p>
+      <blockquote>Eine App, die in fünf Jahren noch gut ist, ist uns wichtiger als eine, die nächste Woche viel Aufmerksamkeit bekommt.</blockquote>
 
-      <h2 id="t8"><span class="n">08</span>Danke</h2>
-      <p>Danke an alle, die unsere Apps benutzen, Fehler melden und Ideen schicken. Viele Funktionen gibt es nur, weil jemand danach gefragt hat. Und danke an alle, die Tessera von Anfang an begleiten.</p>
+      <h2 id="t16"><span class="n">16</span>Wie wir entscheiden</h2>
+      <p>Bei jeder grossen Entscheidung stellen wir drei Fragen:</p>
+      <ul class="ticks">
+        <li style="--c:var(--kompass)">Hilft es den Nutzern wirklich?</li>
+        <li style="--c:var(--werk)">Passt es zu den anderen Tessera-Marken?</li>
+        <li style="--c:var(--iptv)">Können wir es selbst bauen und dauerhaft pflegen?</li>
+      </ul>
+      <p>Wenn eine Antwort Nein ist, lassen wir es. Das klingt streng, aber es hat uns 2026 vor mehreren Projekten bewahrt, die viel Arbeit gekostet und wenig gebracht hätten.</p>
+      <p>Wir treffen Entscheidungen lieber schnell und korrigieren sie, wenn wir dazulernen, als lange zu warten, bis alles perfekt geplant ist. Eine Ausnahme machen wir bei Grundfragen, die alle Marken betreffen, wie beim gemeinsamen Konto. Die wollen wir in Zukunft gründlicher vorbereiten.</p>
+
+      <h2 id="t17"><span class="n">17</span>Danke</h2>
+      <p>Danke an alle, die unsere Apps benutzen, Fehler melden und Ideen schicken. Viele Funktionen gibt es nur, weil jemand danach gefragt hat.</p>
+      <p>Danke an alle Lehrpersonen, die die Aktienkompass-Akademie ausprobieren, und an alle, die die WerkSuite im Alltag nutzen und uns sagen, was noch fehlt.</p>
+      <p>Und danke an alle, die Tessera von Anfang an begleiten, mit Rat, mit Geduld und mit Vertrauen. Ohne euch gäbe es dieses Mosaik nicht.</p>
       <p>Wir freuen uns auf 2027.</p>
       <div class="sign"><b>Der Gründer von Tessera</b>im Dezember 2026</div>
 
-      <p class="note" style="margin-top:32px">Dieser Brief enthält Pläne und Ziele für die Zukunft. Sie können sich ändern. Er ist kein Angebot zum Kauf von Beteiligungen und keine Anlageberatung.</p>
+      <p class="note" style="margin-top:32px">Dieser Brief enthält Pläne und Ziele für die Zukunft. Sie können sich ändern. Er ist kein Angebot zum Kauf von Beteiligungen und keine Anlageberatung. Tessera ist privat; es werden zurzeit keine Aktien oder Beteiligungen angeboten.</p>
     </article>
   </section>
 
@@ -120,5 +212,10 @@
     <div><h4>Service</h4><ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="https://www.aktienkompass.app/">Tessera ID</a></li><li><a href="https://github.com/OpenWars2011">GitHub</a></li></ul></div>
   </div>
 </footer>
+<script>
+(() => { const bar = document.getElementById('prog'), art = document.querySelector('.letterbody');
+  const upd = () => { const r = art.getBoundingClientRect(), h = r.height - innerHeight; bar.style.width = Math.min(100, Math.max(0, -r.top / (h > 0 ? h : 1) * 100)) + '%'; };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); })();
+</script>
 </body>
 </html>

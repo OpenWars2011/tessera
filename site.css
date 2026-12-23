@@ -185,3 +185,34 @@ footer p { margin: 12px 0 0; max-width: 34ch; }
 .form .msg.err { color: var(--iptv); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 860px) { .form { grid-template-columns: minmax(0, 1fr); padding: 20px; } .toc { position: static; } }
+
+/* Mosaik-Zeichen neben dem Seitentitel */
+.pagehead { position: relative; }
+.pagehead::after { content: ""; position: absolute; right: 0; top: 36px; width: 168px; height: 168px; background: url(logo.svg) center / contain no-repeat; opacity: .95; pointer-events: none; }
+@media (max-width: 1000px) { .pagehead::after { display: none; } }
+
+/* Lese-Fortschritt im Aktionärsbrief */
+.progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 50; background: transparent; }
+.progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--kompass), var(--werk), var(--iptv)); }
+
+/* Druck und PDF */
+@media print {
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  :root { --bg: #fff; --surface: #fff; --ink: #12141a; --muted: #4a4f5c; --line: #d6d9e0; }
+  body { font-size: 11pt; }
+  .noprint, .progress, footer, .menubtn, header nav.main, [data-tessera-id], .next, .toc { display: none !important; }
+  header { padding-block: 0 8mm; }
+  .pagehead { padding-block: 6mm 8mm; break-after: page; min-height: 230mm; display: flex; flex-direction: column; justify-content: center; }
+  .pagehead::after { display: block; top: 0; width: 34mm; height: 34mm; }
+  .pagehead h1 { font-size: 46pt; }
+  .sec { display: block; border-top: 0; padding-block: 0; }
+  .letterbody { max-width: none; font-size: 11pt; line-height: 1.6; }
+  .letterbody h2 { font-size: 18pt; margin-top: 10mm; break-after: avoid; }
+  .letterbody p, .letterbody li, .letterbody blockquote { orphans: 3; widows: 3; }
+  .letterbody blockquote { font-size: 15pt; break-inside: avoid; }
+  .note { border: 1px solid var(--line); border-left: 3px solid var(--werk); }
+  a { text-decoration: none; }
+}
+
+/* Leerer Platz für die Anmeldung soll keinen Raum einnehmen */
+[data-tessera-id]:empty { display: none; }
